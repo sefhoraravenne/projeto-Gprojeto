@@ -1,0 +1,65 @@
+<div class="container mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800 dark:text-white">Colaboradores</h1>
+      <p class="text-gray-500 dark:text-gray-400">Gerencie sua equipe de colaboradores.</p>
+    </div>
+    <button (click)="openModal()" class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-pink-600 rounded-lg shadow-md hover:from-indigo-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+      </svg>
+      Adicionar Colaborador
+    </button>
+  </div>
+
+  @if(isLoading()){
+    <div class="p-8 text-center text-gray-500 dark:text-gray-400">Carregando colaboradores...</div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for(collaborator of collaborators(); track collaborator.id){
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="p-6">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-4">
+                <img [src]="collaborator.avatar" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ collaborator.name }}</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">{{ collaborator.email }}</p>
+                </div>
+              </div>
+              <span class="px-2 py-1 text-xs font-semibold rounded-full"
+                    [class.bg-blue-100]="collaborator.role === 'GESTOR'"
+                    [class.text-blue-800]="collaborator.role === 'GESTOR'"
+                    [class.bg-green-100]="collaborator.role === 'COMERCIAL'"
+                    [class.text-green-800]="collaborator.role === 'COMERCIAL'">
+                {{ collaborator.role }}
+              </span>
+            </div>
+            <div class="mt-6 flex items-center justify-end gap-2">
+              <button (click)="openModal(collaborator)" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
+                <svg class="w-5 h-5" fill="url(#edit-gradient)" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <defs><linearGradient id="edit-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+                  <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path>
+                </svg>
+              </button>
+              <button (click)="deleteCollaborator(collaborator)" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
+                <svg class="w-5 h-5" fill="url(#delete-gradient)" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <defs><linearGradient id="delete-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs>
+                  <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-span-full text-center py-12 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
+          <p class="text-gray-500 dark:text-gray-400">Nenhum colaborador encontrado.</p>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<app-modal [isOpen]="isModalOpen()" [title]="modalTitle()" (closeModal)="closeModal()">
+  <app-collaborator-form [collaborator]="selectedCollaborator()" (formSaved)="onFormSaved($event)" />
+</app-modal>

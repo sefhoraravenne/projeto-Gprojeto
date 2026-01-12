@@ -1,0 +1,47 @@
+<form [formGroup]="clientForm" (ngSubmit)="onSubmit()" class="space-y-4">
+  <div>
+    <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nome do Cliente</label>
+    <input type="text" id="name" formControlName="name"
+           class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white">
+    @if (clientForm.get('name')?.invalid && clientForm.get('name')?.touched) {
+      <p class="mt-1 text-xs text-red-500">O nome é obrigatório.</p>
+    }
+  </div>
+
+  <div>
+    <label for="commercialManagerId" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Gerente Comercial</label>
+    <select id="commercialManagerId" formControlName="commercialManagerId"
+            class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-gray-900 dark:text-white">
+      <option [ngValue]="null" disabled>Selecione um gerente</option>
+      @for (commercial of commercials(); track commercial.id) {
+        <option [ngValue]="commercial.id">{{ commercial.name }}</option>
+      }
+    </select>
+    @if (clientForm.get('commercialManagerId')?.invalid && clientForm.get('commercialManagerId')?.touched) {
+      <p class="mt-1 text-xs text-red-500">O gerente é obrigatório.</p>
+    }
+  </div>
+
+  <div>
+    <label for="entryDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Data de Entrada</label>
+    <input type="date" id="entryDate" formControlName="entryDate"
+           class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white">
+    @if (clientForm.get('entryDate')?.errors?.['futureDate'] && clientForm.get('entryDate')?.touched) {
+      <p class="mt-1 text-xs text-red-500">A data de entrada não pode ser futura.</p>
+    }
+     @if (clientForm.get('entryDate')?.errors?.['required'] && clientForm.get('entryDate')?.touched) {
+      <p class="mt-1 text-xs text-red-500">A data é obrigatória.</p>
+    }
+  </div>
+
+  <div class="pt-4 flex justify-end">
+    <button type="submit" [disabled]="clientForm.invalid || isLoading()"
+            class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed">
+      @if(isLoading()){
+        <span>Salvando...</span>
+      } @else {
+        <span>Salvar</span>
+      }
+    </button>
+  </div>
+</form>

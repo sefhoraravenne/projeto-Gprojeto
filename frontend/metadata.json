@@ -1,0 +1,5 @@
+{
+  "name": "Gerenciador de Projetos",
+  "description": "A comprehensive project management application built with Angular, featuring role-based access for managers and commercial teams, CRUD operations for projects, clients, and collaborators, and a modern, responsive UI.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,106 @@
+<form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="space-y-4">
+  <div>
+    <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nome do Projeto</label>
+    <input type="text" id="name" formControlName="name"
+           class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white">
+    @if (projectForm.get('name')?.invalid && projectForm.get('name')?.touched) {
+      <p class="mt-1 text-xs text-red-500">Nome obrigatório (mín. 3 caracteres).</p>
+    }
+  </div>
+  
+  <div>
+    <label for="details" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Detalhes do Projeto</label>
+    <textarea id="details" formControlName="details" rows="3"
+              class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white" 
+              placeholder="Um breve resumo do projeto..."></textarea>
+     @if (projectForm.get('details')?.invalid && projectForm.get('details')?.touched) {
+      <p class="mt-1 text-xs text-red-500">Detalhes são obrigatórios (máx. 200 caracteres).</p>
+    }
+  </div>
+
+  <div>
+    <label for="clientId" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Cliente</label>
+    <select id="clientId" formControlName="clientId"
+            class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-gray-900 dark:text-white">
+      <option [ngValue]="null" disabled>Selecione um cliente</option>
+      @for (client of clients(); track client.id) {
+        <option [ngValue]="client.id">{{ client.name }}</option>
+      }
+    </select>
+    @if (projectForm.get('clientId')?.invalid && projectForm.get('clientId')?.touched) {
+      <p class="mt-1 text-xs text-red-500">Cliente é obrigatório.</p>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="managerId" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Gestor Responsável</label>
+      <select id="managerId" formControlName="managerId"
+              class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-gray-900 dark:text-white">
+        <option [ngValue]="null" disabled>Selecione um gestor</option>
+        @for (manager of managers(); track manager.id) {
+          <option [ngValue]="manager.id">{{ manager.name }}</option>
+        }
+      </select>
+      @if (projectForm.get('managerId')?.invalid && projectForm.get('managerId')?.touched) {
+        <p class="mt-1 text-xs text-red-500">Gestor é obrigatório.</p>
+      }
+    </div>
+    <div>
+      <label for="commercialId" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Comercial Responsável</label>
+      <select id="commercialId" formControlName="commercialId"
+              class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-gray-900 dark:text-white">
+        <option [ngValue]="null" disabled>Selecione um comercial</option>
+        @for (commercial of commercials(); track commercial.id) {
+          <option [ngValue]="commercial.id">{{ commercial.name }}</option>
+        }
+      </select>
+      @if (projectForm.get('commercialId')?.invalid && projectForm.get('commercialId')?.touched) {
+        <p class="mt-1 text-xs text-red-500">Comercial é obrigatório.</p>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="startDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Data de Início</label>
+      <input type="date" id="startDate" formControlName="startDate"
+             class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white">
+      @if (projectForm.get('startDate')?.invalid && projectForm.get('startDate')?.touched) {
+        <p class="mt-1 text-xs text-red-500">Data de início é obrigatória.</p>
+      }
+    </div>
+    <div>
+      <label for="endDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Data de Finalização</label>
+      <input type="date" id="endDate" formControlName="endDate"
+             class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white">
+      @if (projectForm.get('endDate')?.invalid && projectForm.get('endDate')?.touched) {
+        <p class="mt-1 text-xs text-red-500">Data de finalização é obrigatória.</p>
+      }
+    </div>
+  </div>
+  @if (projectForm.hasError('dateRange')) {
+    <p class="text-xs text-red-500">A data de finalização deve ser após a data de início.</p>
+  }
+
+  <div>
+    <label for="budget" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Orçamento (R$)</label>
+    <input type="number" id="budget" formControlName="budget"
+           class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-gray-900 dark:text-white" 
+           placeholder="10000.00">
+    @if (projectForm.get('budget')?.invalid && projectForm.get('budget')?.touched) {
+      <p class="mt-1 text-xs text-red-500">Orçamento deve ser um número positivo.</p>
+    }
+  </div>
+
+  <div class="pt-4 flex justify-end">
+    <button type="submit" [disabled]="projectForm.invalid || isLoading()"
+            class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed">
+      @if(isLoading()){
+        <span>Salvando...</span>
+      } @else {
+        <span>Salvar</span>
+      }
+    </button>
+  </div>
+</form>
